@@ -251,9 +251,9 @@ function M.bake_path(floor) return string.format("lightmaps/%03d.cwlm", floor) e
 local function read(path)
   local buf, len = cw.vfs_read(path)
   if not buf then return nil end
-  local text = len > 0 and cw.bytes(buf, len) or ""
-  cw.free(buf)
-  return text
+  -- (not freed: the block is malloc'd, and cw.free is cw_free, which frees from a wrong address for such a block and
+  -- breaks the heap; a floor's text is a few kB a floor; see mazebuild.lua's read)
+  return len > 0 and cw.bytes(buf, len) or ""
 end
 
 function M.load(floor, kind_by_name)

@@ -135,10 +135,25 @@ end
 
 local function rd32(s, off) return (unpack("<I4", s, off + 1)) end
 
+-- a file of the cart as a string (nil when missing), read once and kept. cw_vfs_read gives malloc'd memory, which
+-- only C's free() may release; the Lua API has cw.free (cw_free), which takes memory from cw_alloc only and, given
+-- this, frees from a wrong address and breaks the heap (the cart trapped a few model loads later). So each file's
+-- block is never freed, and read once: the cart's files are what it can leak, about 16 MB.
+local files = {}
+local function read(path)
+  local s = files[path]
+  if s == nil then
+    local buf, len = cw.vfs_read(path)
+    s = buf and cw.bytes(buf, len) or false
+    files[path] = s
+  end
+  return s or nil
+end
+M.read = read
+
 function M.chr_load(path)
-  local buf, len = cw.vfs_read(path)
-  local s = buf and cw.bytes(buf, len)
-  if buf then cw.free(buf) end
+  local s = read(path)
+  local len = s and #s or 0
   if not s or len < 16 or s:sub(1, 4) ~= "CWCH" then
     cw.error("crawler: cannot read the model " .. path)
     return nil
@@ -261,9 +276,8 @@ local function mesh_node(parent, name, mesh, baked)
 end
 
 local function load_png(path, rep)
-  local png, len = cw.vfs_read(path)
-  local tx = png and cw.t3_texture_load_memory(cw.bytes(png, len))
-  if png then cw.free(png) end
+  local png = read(path)
+  local tx = png and cw.t3_texture_load_memory(png)
   if not tx then return nil end
   cw.set(tx, "t3_texture", "wrap_s", cw.T3_REPEAT); cw.set(tx, "t3_texture", "wrap_t", cw.T3_REPEAT)
   cw.set(tx, "t3_texture", "repeat", { x = rep, y = rep })
