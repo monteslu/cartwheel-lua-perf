@@ -1,0 +1,20 @@
+; Crawler in Lua: the settings and input map of the C game (../c/project.cwproj and ../assets/project.cwproj)
+name = Crawler
+app = crawler
+main_scene = scenes/main.cwscene
+app_id = org.cartwheel.crawler
+input.move_left = pad:left, axis:lx-
+input.move_right = pad:right, axis:lx+
+input.move_up = pad:up, axis:ly-
+input.move_down = pad:down, axis:ly+
+input.fire = mouse:left, pad:south, axis:rt+@0.4
+input.magic = pad:east, pad:west, pad:lshoulder
+input.join = pad:north
+render.width = 1280
+render.height = 720
+render.msaa = 1
+render.vsync = true
+title = "Crawler"
+description = "A co-op maze crawler for one to four players on one shared screen: fight down 120 floors of six tilesets, find keys for the doors, keep your health up with food and blast the crowds with potions."
+author = "Luis Montes"
+art = ../c/art

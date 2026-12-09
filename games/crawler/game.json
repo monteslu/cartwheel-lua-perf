@@ -1,0 +1,15 @@
+{
+  "name": "crawler",
+  "title": "Crawler",
+  "what": "a co-op maze dungeon crawler on one top-down screen: a crowd of monsters (up to 3,000 alive, 1,800 in the timed scene), the engine's crowd steering over a navmesh, clustered torch lights over baked light, instanced walls and monsters, shots, particles",
+  "home": {
+    "repo": "https://github.com/monteslu/more-cartwheel-examples",
+    "commit": "85a992cd0029fa1c244f0749dfba927561ccd6f4",
+    "path": "games/crawler",
+    "engine": "0.92.0"
+  },
+  "c": { "dir": "c", "copied": ["*.c *.h -> src (unchanged)", "programs/crawler.txt", "art", "project.cwproj", "CREDITS", "README.md", "DESIGN.md", "LICENSE (the repository's)"], "ours": ["CMakeLists.txt", "timed/timed.c", "programs/crawler_gl.c and crawler_wgpu.c (generated again for the pinned engine from the same states)"] },
+  "lua": { "dir": "lua" },
+  "assets": "assets.lock",
+  "player_min": "v0.117.8-4"
+}

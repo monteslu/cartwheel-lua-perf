@@ -1,0 +1,8 @@
+deps/
+build/
+out/
+.cwcache/
+games/*/c/build*/
+games/*/lua/build*/
+games/*/assets
+.x/
