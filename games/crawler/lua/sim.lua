@@ -344,7 +344,9 @@ end
 
 local function nav_build(s)
   if s.nav ~= 0 then cw.navmesh_free(s.nav) end
-  local g = cw.new("cw_nav_geom")
+  -- (cw.new("cw_nav_geom") is refused by the player, v0.117.8-4: no such struct in its table. The struct is four
+  -- CW_ARRAYs, 48 bytes on wasm32, all zero to start: a zeroed block of 64 is the same thing)
+  local g = cw.buffer(64)
   local m = s.m
   local mt = m.t
   for y = 0, m.h - 1 do

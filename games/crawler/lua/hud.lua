@@ -16,6 +16,8 @@ local st = require "state"
 local maze = require "maze"
 local sim = require "sim"
 local view = require "view"
+-- view.screen through this, so the HUD draws (with no labels on the heroes) while view.lua is a stub
+local function vscreen(x, y, z) if view.screen then return view.screen(x, y, z) end return false, 0.0, 0.0 end
 
 local F = math.fround
 local floor, sqrt = math.floor, math.sqrt
@@ -473,9 +475,9 @@ local function guide(csx, csy, u)
   local m = s.m
   for e = 0, m.nexit - 1 do -- EXIT over each hatch, in a ring of light
     local x, z = mz_wx(m, m.exit[e][0]), mz_wz(m, m.exit[e][1])
-    local ok0, u0, v0 = view.screen(x, 0.0, z)
+    local ok0, u0, v0 = vscreen(x, 0.0, z)
     if ok0 then
-      local ok1, u1 = view.screen(F(x + TILE08), 0.0, z)
+      local ok1, u1 = vscreen(F(x + TILE08), 0.0, z)
       if ok1 then
         local cx, cy = F(u0 * csx), F(v0 * csy)
         local r = F(u1 - u0)
@@ -502,16 +504,16 @@ local function guide(csx, csy, u)
   local kind, gx, gz, ax, az = guide_goal(s, hero)
   if kind == 0 then return end
   local p = s.p[hero]
-  local okg, gu, gv = view.screen(gx, 0.5, gz)
+  local okg, gu, gv = vscreen(gx, 0.5, gz)
   if okg and gu > C004 and gu < C096 and gv > C008 and gv < C094 then
     if kind == 2 then -- the key in sight: a ring round it
       circle_lines(F(gu * csx), F(gv * csy), F(F(36 + F(8 * pulse)) * u), F(4 * u), 40, 1, 0.85, 0.3, F(C06 + F(C03 * pulse)))
       text("KEY", F(gu * csx), F(F(F(gv * csy) - F(52 * u)) - measure_h("KEY", F(30 * u))), F(30 * u), 1, 0.85, 0.3, 1, CENTER)
     end
   end
-  local okh, hu, hv = view.screen(p.x, 1.0, p.y)
+  local okh, hu, hv = vscreen(p.x, 1.0, p.y)
   if not okh then return end
-  local okp, pu, pv = view.screen(ax, 1.0, az)
+  local okp, pu, pv = vscreen(ax, 1.0, az)
   if not okp then return end
   local dx, dy = F(F(pu - hu) * csx), F(F(pv - hv) * csy)
   local l = F(sqrt(F(F(dx * dx) + F(dy * dy))))
@@ -557,9 +559,9 @@ local function banner(csx, csy, u, top)
   for i = 0, MAXP - 1 do
     local p = S.p[i]
     if p.active and not p.down then
-      local okf, fu, fv = view.screen(p.x, 0.0, p.y)
+      local okf, fu, fv = vscreen(p.x, 0.0, p.y)
       if okf then
-        local okt, _, tv = view.screen(p.x, F(2.2), p.y)
+        local okt, _, tv = vscreen(p.x, F(2.2), p.y)
         if okt then
           hx0[nh], hx1[nh] = F(F(fu * csx) - F(48 * u)), F(F(fu * csx) + F(48 * u))
           hy0[nh], hy1[nh] = F(F(F(tv * csy) - F(8 * u)) - measure_h("P1", bs)), F(F(fv * csy) + F(8 * u))
@@ -735,7 +737,7 @@ function M.hud()
   for i = 0, S.players - 1 do -- P1..P4 over each hero: who is who without the colours
     local p = S.p[i]
     if p.active and not p.down then
-      local ok, su, sv = view.screen(p.x, F(2.2), p.y)
+      local ok, su, sv = vscreen(p.x, F(2.2), p.y)
       if ok then
         local t = PTAG[i]
         local th = measure_h(t, bs)
