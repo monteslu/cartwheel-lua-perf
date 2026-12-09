@@ -2,6 +2,7 @@
   "name": "crawler",
   "title": "Crawler",
   "what": "a co-op maze dungeon crawler on one top-down screen: a crowd of monsters (up to 3,000 alive, 1,800 in the timed scene), the engine's crowd steering over a navmesh, clustered torch lights over baked light, instanced walls and monsters, shots, particles",
+  "port": "partial: maze.lua, mazebuild.lua, sound.lua, hud.lua and main.lua (no view) are written, sim.lua through sim_init; sim.c from sim_floor_start on, view.c, fx.c and bot.c are not ported yet. The suite skips the pair until this field is gone.",
   "home": {
     "repo": "https://github.com/monteslu/more-cartwheel-examples",
     "commit": "85a992cd0029fa1c244f0749dfba927561ccd6f4",

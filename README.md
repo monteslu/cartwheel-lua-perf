@@ -27,7 +27,9 @@ files copied again, `assets.lock` written again), so the C side of a comparison 
 
 | Game | C from | What it draws | Lua port |
 |---|---|---|---|
-| Crawler | more-cartwheel-examples `85a992c`, `games/crawler` | a maze dungeon from above: hundreds of monsters steered by the engine's crowd over a navmesh, instanced walls and monsters, clustered torch lights over baked light, shots, particles | `games/crawler/lua` |
+| Crawler | more-cartwheel-examples `85a992c`, `games/crawler` | a maze dungeon from above: hundreds of monsters steered by the engine's crowd over a navmesh, instanced walls and monsters, clustered torch lights over baked light, shots, particles | `games/crawler/lua` (not finished: the suite skips a pair whose `game.json` has a `port` field) |
+| Pirates | more-cartwheel-examples `85a992c`, `games/pirates`, as cartwheel-engine-lua carries it at `f1f8104` | six sailing ships on the engine's water: cannonballs, crates, shorelines, wind-routing captains, particles, a volcano | `games/pirates/lua` (cartwheel-engine-lua's port at `f1f8104`) |
+| Tramontane | cartwheel-boardgames `397b4bf`, `games/tramontane`, as cartwheel-engine-lua carries it at `f1f8104` | a board game whose computer seats run the engine's game-tree search over the game's own rules: the case where Lua code is called thousands of times a tick | `games/tramontane/lua` (cartwheel-engine-lua's port at `f1f8104`) |
 
 ## Build
 

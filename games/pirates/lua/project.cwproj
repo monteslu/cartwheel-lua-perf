@@ -1,0 +1,15 @@
+name = Pirates
+app = pirates
+title = "Pirates"
+app_id = org.cartwheel.pirates
+render.width = 1920
+render.height = 1080
+render.msaa = 4
+render.vsync = true
+export.linux-x64.platform = linux-x64
+export.linux-arm64.platform = linux-arm64
+export.windows-x64.platform = windows-x64
+export.macos-arm64.platform = macos
+export.android-arm64.platform = android-arm64
+description = "A naval game for one to four players on one screen: sail around island maps, collect cargo, fire broadsides and buy upgrades, in a cooperative voyage or a treasure race."
+author = "Luis Montes"

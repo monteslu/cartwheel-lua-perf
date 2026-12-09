@@ -1,0 +1,10 @@
+# Tramontane in Lua: the board game of examples/tramontane-c, on the Lua player.
+name = Tramontane
+app = tramontane
+main_scene = main.cwscene
+version = 0.1.0
+app_id = org.cartwheel.tramontane
+description = "Two fleets on a chart table, five wind cards between them: sail by a wind you hold, then pass it on. Sink the other flagship or take its harbour."
+# the game's actions are made in code (match.lua), as the C game makes them; the menus' come from the engine's shell
+render.width = 1280
+render.height = 720

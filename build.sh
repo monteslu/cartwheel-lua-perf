@@ -32,10 +32,12 @@ for g in ${GAMES:-$(games)}; do
   fi
   if [ "${ONLY:-lua}" = lua ]; then
     mkdir -p "$d/lua/$tree/cart-wgpu/carts"
-    # every roots*.txt is a cart: roots.txt the game (its `app`), roots_<variant>.txt <app>_<variant>
+    # every roots*.txt is a cart: roots.txt the game (its `app`), roots_<variant>.txt <app>_<variant>; roots_c.txt is
+    # the C side's pack list (the C game packs the Lua port's files and art), not a Lua cart
     app=$(sed -n 's/^app *= *"\{0,1\}\([A-Za-z_][A-Za-z0-9_]*\).*/\1/p' "$d/lua/project.cwproj" | head -1)
     for roots in "$d"/lua/roots*.txt; do
       v=$(basename "$roots" .txt); v=${v#roots}; name="$app$v"
+      [ "$v" = _c ] && continue
       # shellcheck disable=SC2046
       node "$tools/pack.mjs" "$d/lua" --roots "$(basename "$roots")" --name "$name" -o "$d/lua/$tree/cart-wgpu/carts/$name.wasc" \
         --player "$player" --cwpack "$native/bin/cwpack" --work "$d/lua/$tree/packs/$name" -q \

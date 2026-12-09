@@ -54,7 +54,10 @@ function picked() {
   const all = games();
   const unknown = names.filter((n) => !all.some((g) => g.name === n));
   if (unknown.length) { console.error(`no such game: ${unknown.join(', ')} (games: ${all.map((g) => g.name).join(', ')})`); process.exit(2); }
-  return names.length ? all.filter((g) => names.includes(g.name)) : all;
+  const want = names.length ? all.filter((g) => names.includes(g.name)) : all;
+  // a pair whose Lua port is not finished (game.json `port`) is listed but never checked or timed
+  for (const g of want) if (g.port) console.log(`== ${g.name}: skipped, its Lua port is ${g.port.split(":")[0]} (game.json port)`);
+  return want.filter((g) => !g.port);
 }
 /** the Lua player the carts were packed onto: the release scripts/deps.lock pins, or CEL_CHECKOUT's commit */
 function playerId() {
@@ -238,6 +241,7 @@ function table() {
 function list() {
   for (const g of games()) {
     console.log(`${g.name}: ${g.what}`);
+    if (g.port) console.log(`  Lua port: ${g.port}`);
     console.log(`  C: ${g.home.repo} at ${g.home.commit.slice(0, 7)} (${g.home.path}), built on that repository's engine ${g.home.engine}; here on the pinned one`);
     for (const c of g.identity || []) console.log(`  identity ${c.name}: ${c.c} (C) and ${c.lua} (Lua) agree on ${c.keys.join(', ')} at frames ${c.at.join(', ')}${c.control ? `; control ${c.control.app} (${c.control.side})` : ''}`);
     for (const s of g.timing || []) console.log(`  timing ${s.name}: ${s.c} (C) against ${s.lua} (Lua), ${s.frames} frames, ${s.window} measured`);

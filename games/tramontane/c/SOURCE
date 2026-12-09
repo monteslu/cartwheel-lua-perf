@@ -1,0 +1,13 @@
+Tramontane in C, and the board-game kit it is built on, copied from
+https://github.com/monteslu/cartwheel-boardgames at commit 397b4bf2c39b605892e1298170d94affde83e654:
+
+  games/tramontane/src, assets, programs/tramontane.txt, tests/test_rules.c, CREDITS   ->  src, assets, programs, tests, CREDITS
+  games/common/boardkit/*.c, *.h                                                       ->  boardkit
+  LICENSE                                                                              ->  LICENSE
+
+The sources are unchanged. programs/tramontane_gl.c and tramontane_wgpu.c are generated again for this repository's
+engine release from the same list of states (the SDK's tools/programs.mjs --table programs/tramontane.txt); the
+original repository pins an older engine. CMakeLists.txt is this repository's.
+
+The Lua port is ../tramontane. A copy is refreshed only on purpose, so the C side of a comparison never moves under
+the Lua side.

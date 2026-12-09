@@ -1,0 +1,23 @@
+# A control: the self-playing game with one rule changed (tests/fixtures/rule_control.lua). It must NOT match the C game.
+project.cwproj
+main.cwscene
+main.lua
+rules.lua
+match.lua
+art.lua
+sound.lua
+tips.lua
+grounding.lua
+boardkit/bk_game.lua
+boardkit/bk_match.lua
+boardkit/bk_cpu.lua
+boardkit/bk_contrast.lua
+boardkit/bk_rules.lua
+boardkit/bk_audit.lua
+boardkit/bk_shell.lua
+boardkit/bk_mesh.lua
+boardkit/bk_card.lua
+boardkit/bk_select.lua
+boardkit/bk_tip.lua
+auto.lua
+tests/fixtures/rule_control.lua

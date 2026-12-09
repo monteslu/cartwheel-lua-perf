@@ -1,0 +1,45 @@
+{
+  "name": "tramontane",
+  "title": "Tramontane",
+  "what": "a board game on a chart table: two fleets and five wind cards, the computer seats thinking through the engine's game-tree search (6,000 positions a tick) over the game's own rules, in Lua for the Lua build",
+  "home": {
+    "repo": "https://github.com/monteslu/cartwheel-boardgames",
+    "commit": "397b4bf2c39b605892e1298170d94affde83e654",
+    "path": "games/tramontane",
+    "engine": "0.93.1"
+  },
+  "copied_from": {
+    "repo": "https://github.com/monteslu/cartwheel-engine-lua",
+    "commit": "f1f8104e8b136379c946ab75ec0c86693f4829c5",
+    "paths": ["examples/tramontane-c -> c (unchanged but its tests/)", "examples/tramontane -> lua (unchanged but its tests/: tests/fixtures/rule_control.lua kept, the control's rule)"],
+    "ours": ["c/CMakeLists.txt (the native test targets dropped, the grounding source's path)", "c/harness/grounding.c: cartwheel-starter 7dae3b4, src/grounding.c, unchanged"]
+  },
+  "c": { "dir": "c" },
+  "lua": { "dir": "lua" },
+  "player_min": "v0.117.8-3",
+  "identity": [
+    {
+      "name": "computers",
+      "c": "tramontane_auto",
+      "lua": "tramontane_auto",
+      "keys": ["game.state_hash", "game.ticks", "game.ply", "game.games", "game.cpu_moves"],
+      "at": [300, 600, 900, 1500, 2400],
+      "pictures": "report",
+      "control": { "side": "lua", "app": "tramontane_rulectl" }
+    }
+  ],
+  "timing": [
+    {
+      "name": "computers",
+      "what": "The self-playing cart from its start, a Hard computer against a Normal one: a thinking tick asks the engine's search for 6,000 positions, and the search calls the game's rules (Lua in the Lua build) for each.",
+      "c": "tramontane_auto",
+      "lua": "tramontane_auto",
+      "frames": 1500,
+      "window": 1380,
+      "preset": "high",
+      "fields": ["game.state_hash", "game.ply"],
+      "fields_c": ["host.game.us_fixed_max"],
+      "fields_lua": ["lua.frames", "lua.programs_built"]
+    }
+  ]
+}

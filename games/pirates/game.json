@@ -1,0 +1,46 @@
+{
+  "name": "pirates",
+  "title": "Pirates",
+  "what": "six sailing ships racing and fighting on an open sea: the engine's water with ripples, 48 cannonballs and 48 crates in fixed-tick motion against drawn shorelines, AI captains routing by the wind, GPU particles, a volcano throwing rocks, a HUD laid out from measured text",
+  "home": {
+    "repo": "https://github.com/monteslu/more-cartwheel-examples",
+    "commit": "85a992cd0029fa1c244f0749dfba927561ccd6f4",
+    "path": "games/pirates",
+    "engine": "0.92.0"
+  },
+  "copied_from": {
+    "repo": "https://github.com/monteslu/cartwheel-engine-lua",
+    "commit": "f1f8104e8b136379c946ab75ec0c86693f4829c5",
+    "paths": ["examples/pirates-c -> c (src, programs, timed: unchanged)", "examples/pirates -> lua (the .lua files, roots*.txt, project.cwproj, CREDITS, LICENSE: unchanged)", "examples/pirates/assets.lock -> assets.lock"],
+    "ours": ["c/CMakeLists.txt", "the links from lua/ to ../assets"]
+  },
+  "c": { "dir": "c" },
+  "lua": { "dir": "lua" },
+  "assets": "assets.lock",
+  "player_min": "v0.117.8-4",
+  "identity": [
+    {
+      "name": "race",
+      "c": "pirates_auto",
+      "lua": "pirates_auto",
+      "keys": ["pirates.hash", "pirates.ripples", "pirates.tick"],
+      "at": [120, 600, 1500],
+      "pictures": "report",
+      "control": { "side": "c", "app": "pirates" }
+    }
+  ],
+  "timing": [
+    {
+      "name": "race",
+      "what": "Four captains sailed by the game itself through a race, frames 600 to 1500 of it: cannon fire, sinkings, the first rockfall, over the engine's water. The game's own code is a tick of shoreline distances and wind routes for six ships.",
+      "c": "pirates_timed_auto",
+      "lua": "pirates_auto",
+      "frames": 1500,
+      "window": 900,
+      "preset": "high",
+      "fields": ["pirates.tick", "pirates.hash"],
+      "fields_c": ["host.game.us_update"],
+      "fields_lua": ["lua.frames", "lua.programs_built"]
+    }
+  ]
+}

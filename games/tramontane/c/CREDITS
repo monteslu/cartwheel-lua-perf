@@ -1,0 +1,11 @@
+Tramontane
+
+Inspired by Onitama.
+
+Rules restated in our own words; the sixteen winds, their names, the ships, the chart, the table and all text are
+our own, made in code for this game (src/art.c, the card painter in src/main.c). No third-party art, fonts or
+sounds beyond the engine's own (cartwheel-engine, MIT; its built-in fonts and their licences ship with the engine).
+
+Code: MIT (see LICENSE at the repository root).
+
+Sound: every sound is made in code at load (src/sound.c, this repository, MIT); there are no audio files.
