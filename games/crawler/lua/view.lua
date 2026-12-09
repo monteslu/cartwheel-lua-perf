@@ -33,8 +33,11 @@
 --   * sync_walls' wanted-cut grid is never written (the C's loop that would is `if (0 && ...)`): it is a zeroed
 --     table kept, not zeroed again each frame.
 --   * V.text (the floor's .cwmaze text, the native bake's hash) is not read: a cart loads the shipped bake.
---   * CRAWLER_HIDE is read with cw.test_env each frame until it is seen (a cart sees it from frame 2 on).
+--   * CRAWLER_HIDE is read with cw.test_env every frame (C: getenv once; a cart sees a test switch from frame 2 on).
 --   * get_stats returns the one stats table (not a copy).
+--   * The beams' material's blending is written by offset (the binding has no t3_material.blending: see set_blending).
+--   * mazebuild.chr_load is the model reader (mb_chr_load); it keeps each file's bytes once (see mazebuild.lua's read).
+--   * The file is split into do-blocks, each with the constants its functions use (a Lua chunk holds 200 locals).
 local cw = cw
 local st = require "state"
 local maze = require "maze"
@@ -1123,7 +1126,7 @@ function sync_players(s, time)
       local blink = (p.inv > 0 and p.stun <= 0 and (s.tick // 15) % 2 ~= 0) and 0.0 or 1.0 -- a slow blink (2 Hz, never a strobe)
       local ax, ay, az
       if p.down then ax, ay, az = p.x, -0.5, p.y else ax, ay, az = pull(p.x, 0.0, p.y, PULL_HERO) end
-      if s.state == ST_EXIT and p.at_exit and not M.old_descent then -- the one who found the way goes down the stair
+      if s.state == ST_EXIT and p.at_exit ~= 0 and not M.old_descent then -- the one who found the way goes down the stair
         local sm = s.m
         local best, bd = 0, F1E9
         for k = 0, sm.nexit - 1 do
