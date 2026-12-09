@@ -82,6 +82,34 @@
         900
       ],
       "pictures": "report"
+    },
+    {
+      "name": "pad",
+      "what": "one hero by pad from the title: the shell, the hero choice, then 30 s of walking, turning, shooting, melee and a magic press on floor 1 (player_step input paths, not the bots)",
+      "c": "crawler",
+      "lua": "crawler",
+      "pads": "tests/fixtures/pad-play.json",
+      "keys": [
+        "game.hash",
+        "game.ticks",
+        "game.enemies",
+        "game.kills",
+        "game.floor",
+        "player.hp",
+        "player.score",
+        "player.x",
+        "player.y"
+      ],
+      "at": [
+        80,
+        200,
+        400,
+        700,
+        1000,
+        1400,
+        1800
+      ],
+      "pictures": "report"
     }
   ],
   "timing": [
