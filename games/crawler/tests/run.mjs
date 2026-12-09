@@ -14,6 +14,13 @@
 //             camera never jumps (the game's own count of camera jerks stays 0 through 1,200 frames of play)
 //   clean     nothing drawn without a program, and for the Lua build no Lua error (1,200 frames of the bots' game
 //             and 600 of the crowded floor)
+//   grounding the floors' data (../tools/check-levels.mjs, the home repository's level check, no GPU: every prop's
+//             lowest point on the floor, every torch on a wall, nothing in a wall; its broken floors are its controls),
+//             and for the Lua build, placement.mjs: one floor of each tileset drawn as the C cart draws it; control:
+//             the Lua cart with its walls hidden
+//   contrast  every text ink of the HUD at 4.5 to 1 against what is behind it (contrast.mjs); control: the panels
+//             lightened halfway to white
+//   jit       (Lua build) the JIT on against off: the same game and picture (jit.mjs); control: one frame further on
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -79,6 +86,13 @@ const CHECKS = {
     }
     return bad ? 1 : 0;
   },
+  grounding() {
+    let bad = node([join(GAME, 'tools/check-levels.mjs')]) ? 1 : 0;
+    if (build === 'lua') bad += node([join(HERE, 'placement.mjs'), '--c', join(GAME, 'c', TREE, 'cart-wgpu/carts/crawler_auto.wasc'), '--lua', cart('crawler_auto'), ...gpuFlags]) ? 1 : 0;
+    return bad ? 1 : 0;
+  },
+  contrast: () => node([join(HERE, 'contrast.mjs'), '--cart', cart('crawler'), ...gpuFlags]),
+  jit: () => (build === 'lua' ? node([join(HERE, 'jit.mjs'), '--cart', cart('crawler_auto'), ...gpuFlags]) : 0),
   async clean() {
     let bad = 0;
     for (const gpu of gpus) {

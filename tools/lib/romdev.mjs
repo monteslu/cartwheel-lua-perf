@@ -61,13 +61,16 @@ export class Romdev {
   /** load a cart deterministically on 'gl' or 'webgpu'; frame 1 has run when this returns. seed: null loads it as a
    * player's host runs it: no seed, so its warm-up spreads over frames under the loading screen and Auto picks the
    * graphics (frames that are not reproducible: for checks that look for what a player can meet, not for hashes) */
-  static async load({ cart, gpu = 'gl', seed = 1, label = 'check' }) {
+  static async load({ cart, gpu = 'gl', seed = 1, label = 'check', firstCommand = null }) {
     if (!existsSync(cart)) throw new Error(`no cart ${cart}: ./build.sh`);
     const r = new Romdev(`${label}-${gpu}-${process.pid}-${++seq}`);
     const pin = testGpu();
     const args = { platform: 'wasmcart', path: cart, wgpu: gpu === 'webgpu', ...(seed === null ? {} : { deterministicSeed: seed }) };
     if (pin) args.gpuPower = pin.power;
+    // firstCommand: a debug request answered in frame 1 (a test switch such as `env CRAWLER_NO_HUD=1` rides on the load)
+    if (firstCommand) args.firstCommand = firstCommand;
     const l = await r.call('loadMedia', args);
+    if (firstCommand && (l.firstCommandReply === undefined || l.firstCommandReply?.error)) { await r.close(); throw new Error(`the cart did not take "${firstCommand}": ${JSON.stringify(l.firstCommandReply)}`); }
     const got = l.gpu === 'webgpu' ? 'webgpu' : 'gl';
     if (got !== gpu) { await r.close(); throw new Error(`romdev ran the cart on ${l.gpu}, not ${gpu}`); }
     if (gpu === 'webgpu' && pin && !String(l.gpuAdapter?.device || l.gpuAdapter?.description || '').toLowerCase().includes(pin.match)) {
