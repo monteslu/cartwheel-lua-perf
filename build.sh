@@ -12,7 +12,7 @@ check_tools
 host=$(host_target)
 native=$(sdk "$host")
 cart=$(sdk cart-wgpu)
-tools=$(cel_tools)
+tools=$(cd "$(cel_tools)" && pwd -P) # the real path: pack.mjs runs only when argv[1] is its own path, and deps may be a link
 dev=$([ -n "${RELEASE:-}" ] && echo OFF || echo ON)
 kind=$([ -n "${RELEASE:-}" ] && echo release || echo dev)
 tree=$([ -n "${RELEASE:-}" ] && echo build-rel || echo build)
