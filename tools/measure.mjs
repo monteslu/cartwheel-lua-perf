@@ -122,5 +122,9 @@ if (opt('with-load')) out.loadFrames = loadFrames;
 const M = { gc: out.gcUs && out.gcUs.p50 / 1000, gcmax: out.gcUs && out.gcUs.max / 1000, gcframe: out.gcFrameUs != null ? out.gcFrameUs / 1000 : undefined, gpu: out.gpuMs?.p50, hooks: out.hooksUs && out.hooksUs.p50 / 1000, fixed: out.fixedUs && out.fixedUs.p50 / 1000, fixed95: out.fixedUs && out.fixedUs.p95 / 1000, update: out.updateUs && out.updateUs.p50 / 1000, hooks95: out.hooksUs && out.hooksUs.p95 / 1000, frame: out.wall?.p50, frame95: out.wall?.p95, cpu95: out.cpu?.p95, cpu: out.cpu?.p50 };
 out.ms = M[metric];
 out.metrics = Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v == null ? null : +v.toFixed(4)]));
-if (opt('log')) (await import('node:fs')).appendFileSync(resolve(opt('log')), JSON.stringify({ label: opt('label', lang), ...out }) + '\n');
+if (opt('log')) { // (the log's directory may not exist yet: a job's tree comes without out/)
+  const { appendFileSync, mkdirSync } = await import('node:fs'), { dirname } = await import('node:path');
+  mkdirSync(dirname(resolve(opt('log'))), { recursive: true });
+  appendFileSync(resolve(opt('log')), JSON.stringify({ label: opt('label', lang), ...out }) + '\n');
+}
 console.log(JSON.stringify(out));

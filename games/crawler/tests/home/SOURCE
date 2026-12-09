@@ -1,0 +1,5 @@
+Crawler's own checks, copied unchanged from more-cartwheel-examples' tests/ at the commit in ../../game.json:
+crawler-find-the-way.mjs, crawler-left-behind.mjs, crawler-banner.mjs, crawler-text.json and its input scripts
+(crawler-text-*.json), lib/romdev.mjs and lib/romdev-url.mjs. ../run.mjs runs them on either build's carts.
+Not copied: crawler-mow.mjs and crawler-soak.mjs (they run crawler_soak, a native program of the C rules alone),
+crawler-perf.mjs and crawler-quality.mjs (GPU time by preset: this repository's suite times the pair instead).
