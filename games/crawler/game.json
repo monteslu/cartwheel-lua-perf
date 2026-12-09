@@ -8,8 +8,117 @@
     "path": "games/crawler",
     "engine": "0.92.0"
   },
-  "c": { "dir": "c", "copied": ["*.c *.h -> src (unchanged)", "programs/crawler.txt", "art", "project.cwproj", "CREDITS", "README.md", "DESIGN.md", "LICENSE (the repository's)"], "ours": ["CMakeLists.txt", "timed/timed.c", "programs/crawler_gl.c and crawler_wgpu.c (generated again for the pinned engine from the same states)"] },
-  "lua": { "dir": "lua" },
+  "c": {
+    "dir": "c",
+    "copied": [
+      "*.c *.h -> src (unchanged)",
+      "programs/crawler.txt",
+      "art",
+      "project.cwproj",
+      "CREDITS",
+      "README.md",
+      "DESIGN.md",
+      "LICENSE (the repository's)"
+    ],
+    "ours": [
+      "CMakeLists.txt",
+      "timed/timed.c",
+      "programs/crawler_gl.c and crawler_wgpu.c (generated again for the pinned engine from the same states)"
+    ]
+  },
+  "lua": {
+    "dir": "lua"
+  },
   "assets": "assets.lock",
-  "player_min": "v0.117.8-4"
+  "player_min": "v0.117.8-4",
+  "identity": [
+    {
+      "name": "bots",
+      "c": "crawler_auto",
+      "lua": "crawler_auto",
+      "keys": [
+        "game.hash",
+        "game.ticks",
+        "game.enemies",
+        "game.kills",
+        "game.floor",
+        "player.hp",
+        "player.score",
+        "player.x",
+        "player.y"
+      ],
+      "at": [
+        60,
+        300,
+        900,
+        1800,
+        3600
+      ],
+      "pictures": "report",
+      "control": {
+        "side": "c",
+        "app": "crawler_bench"
+      }
+    },
+    {
+      "name": "crowd",
+      "c": "crawler_bench",
+      "lua": "crawler_bench",
+      "keys": [
+        "game.hash",
+        "game.ticks",
+        "game.enemies",
+        "game.kills",
+        "game.floor",
+        "player.hp",
+        "player.score",
+        "player.x",
+        "player.y"
+      ],
+      "at": [
+        60,
+        300,
+        900
+      ],
+      "pictures": "report"
+    }
+  ],
+  "timing": [
+    {
+      "name": "crowd",
+      "what": "Four bots on floor 58 with a crowd of 1,800 monsters packed into the corridors round them: the rules loop over every monster, shot and pickup each tick and the view writes every drawn monster each frame, over the engine's crowd steering, clustered lights and particles.",
+      "c": "crawler_timed_bench",
+      "lua": "crawler_bench",
+      "frames": 900,
+      "window": 600,
+      "preset": "high",
+      "fields": [
+        "game.enemies",
+        "game.on_screen",
+        "view.drawn"
+      ],
+      "fields_lua": [
+        "lua.frames",
+        "lua.programs_built"
+      ]
+    },
+    {
+      "name": "bots",
+      "what": "Two bots from floor 1: a handful of monsters, so the frame is the scene and the HUD.",
+      "c": "crawler_timed_auto",
+      "lua": "crawler_auto",
+      "frames": 900,
+      "window": 600,
+      "preset": "high",
+      "fields": [
+        "game.enemies",
+        "game.on_screen",
+        "view.drawn"
+      ],
+      "fields_lua": [
+        "lua.frames",
+        "lua.programs_built"
+      ]
+    }
+  ]
 }
