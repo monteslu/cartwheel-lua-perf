@@ -77,7 +77,8 @@ if not M.FX then fx_zero() end
 local function remains_tex(path)
   local png, len = cw.vfs_read(path)
   local tx = png and cw.t3_texture_load_memory(cw.bytes(png, len))
-  if png then cw.free(png) end
+  -- (png is not freed: cw_vfs_read mallocs it, and cw.free is cw_free, which only takes cw_alloc memory and broke
+  -- the heap on this block, the cart trapping in its first frame; the Lua API has no binding for free())
   if not tx then cw.error("crawler: the remains texture " .. path .. " did not load") return nil end
   cw.set(tx, "t3_texture", "generate_mipmaps", true)
   cw.set(tx, "t3_texture", "min_filter", cw.T3_LINEAR_MIPMAP_LINEAR)
