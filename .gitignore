@@ -1,4 +1,4 @@
-deps/
+deps
 build/
 out/
 .cwcache/
