@@ -6,6 +6,11 @@
 -- Two things are kept between frames so a frame of play makes no garbage and measures little: a line is formatted
 -- again only when a number in it changes (the slots and istr below), and a text's measure (and a prompt line's) is
 -- kept by its string and size until the text scale, a player's device or the menus change what it would be.
+--
+-- WHERE IT DEPARTS FROM THE C (none changes what is drawn):
+--   * the kept lines and measures above (C formats and measures every frame).
+--   * CRAWLER_HUD_SHOW is read with cw.test_env each frame the HUD draws (C: getenv once, into a static).
+--   * fit_prompt keeps its last result by size and width (its one caller passes the same markup and player).
 local cw = cw
 local st = require "state"
 local maze = require "maze"
@@ -44,6 +49,7 @@ local function smooth(a) return F(F(a * a) * F(3 - F(2 * a))) end -- eased: no s
 local C009, C012, C015, C024, C025, C03, C035, C04, C05, C055, C06, C075, C08, C085 = F(0.09), F(0.12), F(0.15), F(0.24), F(0.25), F(0.3), F(0.35), F(0.4), F(0.5), F(0.55),
   F(0.6), F(0.75), F(0.8), F(0.85)
 local C01, C016, C022, C034, C082, C086, C115, C25 = F(0.1), F(0.16), F(0.22), F(0.34), F(0.82), F(0.86), F(1.15), F(2.5)
+local C004, C096, C008, C094 = F(0.04), F(0.96), F(0.08), F(0.94)
 local TILE08 = F(MZ_TILE * C08)
 
 -- the players' colours (view.c's PCOL), and the tints the HUD makes of them
@@ -497,7 +503,7 @@ local function guide(csx, csy, u)
   if kind == 0 then return end
   local p = s.p[hero]
   local okg, gu, gv = view.screen(gx, 0.5, gz)
-  if okg and gu > C04 * 0 + F(0.04) and gu < F(0.96) and gv > F(0.08) and gv < F(0.94) then
+  if okg and gu > C004 and gu < C096 and gv > C008 and gv < C094 then
     if kind == 2 then -- the key in sight: a ring round it
       circle_lines(F(gu * csx), F(gv * csy), F(F(36 + F(8 * pulse)) * u), F(4 * u), 40, 1, 0.85, 0.3, F(C06 + F(C03 * pulse)))
       text("KEY", F(gu * csx), F(F(F(gv * csy) - F(52 * u)) - measure_h("KEY", F(30 * u))), F(30 * u), 1, 0.85, 0.3, 1, CENTER)
