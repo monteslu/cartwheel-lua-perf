@@ -58,6 +58,14 @@
 --   * each_enemy's callback takes its context as a table kept for the purpose (C: a pointer to a local).
 --   * C's static scratch arrays (the flow queue, the grid's counts, the door queue) are tables of this module.
 --   * S.blocked holds 0 and 1 (C: uint8_t of a bool); S.ambush_done the same.
+--   * The nav geometry is a zeroed cw.buffer (C: a zeroed cw_nav_geom on the stack): the player has no
+--     cw_nav_geom for cw.new.
+--   * The hash mixes each value's float bits read back through a 4-byte cw.buffer (C: memcpy of a float).
+--   * The steps from build_grid on sit inside one function, per_tick (the main chunk holds at most 200 locals).
+--   * A C loop body that ends in `continue` is a function that returns (bullet_one, steer, contact), and a
+--     struct copied to a local (booms_step's `boom b = *bm`) is a table kept for the purpose.
+--   * Where C passes two calls of the rng as arguments of one call (pickup_take's chest drop), the Lua takes them
+--     in clang's order, left to right, before the call.
 local cw = cw
 local st = require "state"
 local maze = require "maze"

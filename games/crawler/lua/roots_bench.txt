@@ -1,5 +1,6 @@
 # Crawler in Lua: what its cart packs. The Lua files, then the C game's own list (../assets/roots.txt at the
-# recorded commit, less its project.cwproj: this directory's is packed).
+# recorded commit, less its project.cwproj: this directory's is packed, first: the player reads its input map and main scene).
+project.cwproj
 main.lua
 state.lua
 maze.lua
