@@ -65,7 +65,8 @@ headless, on GL or WebGPU.
 - **Timing.** The two builds are measured in rounds that alternate (C then Lua, Lua then C), so drift cancels inside
   each pair: 900 frames a measurement, the last 600 counted, at High and 1920 x 1080. A line holds the frame
   (cart CPU then GPU) at p50 and p95, the cart's CPU time, the GPU time, the time inside the game's own hooks, the
-  Lua collector's steps and the machine's CPU clock. A round whose clock fell under 85% of the best round's is left
+  Lua collector's steps and the machine's CPU clock. A round whose clock fell under 85% of the 90th percentile of the
+  rounds' clocks (so one round that caught a passing boost cannot leave the others out) is left
   out and run again. `PERF_AB` names a runner that holds one GPU for the whole pair (see the header of `suite.mjs`);
   without it the rounds run against `ROMDEV_URL` with no GPU held.
 - **The table** gives, for each scene and backend: the frame at p50 and p95 for C and Lua, Lua minus C with its 95%

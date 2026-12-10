@@ -25,7 +25,7 @@
 // What a timing line holds (tools/measure.mjs): the frame (cart CPU then GPU, back to back) at p50 and p95, the cart's
 // CPU time, the GPU time, the time inside the game's own hooks as the cart counts it (the tick, the render hook), and
 // for Lua the collector's steps; and the machine's CPU clock during the round. A round where either side's clock
-// fell under CLOCK_FLOOR of the best round's is left out and run again (up to two more jobs).
+// fell under CLOCK_FLOOR of the rounds' 90th percentile clock is left out and run again (up to two more jobs).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -39,6 +39,7 @@ const cmd = argv[0];
 const names = argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !VALUED.includes(all[i - 1]));
 const gpus = argv.includes('--gpu') ? [opt('--gpu')] : ['gl', 'webgpu'];
 const CLOCK_FLOOR = 0.85;
+const MATCH = 0.15;
 const sh = (a) => `'${String(a).replace(/'/g, `'\\''`)}'`;
 
 /** every game: games/<name>/game.json */
@@ -122,9 +123,15 @@ function rounds(f) {
   const all = rows(f), A = all.filter((r) => r.label === 'A'), B = all.filter((r) => r.label === 'B');
   const n = Math.min(A.length, B.length), out = [];
   for (let i = 0; i < n; i++) out.push({ a: A[i], b: B[i], clockA: clock(A[i]), clockB: clock(B[i]) });
-  const best = Math.max(0, ...out.flatMap((r) => [r.clockA || 0, r.clockB || 0]));
+  // the reference clock: the 90th percentile of every side's clock, not the highest, so one side that caught a
+  // passing boost (a CPU whose governor idles low under a light load) cannot leave every other round out
+  const cs = out.flatMap((r) => [r.clockA, r.clockB]).filter(Boolean).sort((x, y) => x - y);
+  const best = cs.length ? cs[Math.min(cs.length - 1, Math.floor(cs.length * 0.9))] : 0;
   const floor = Math.round(best * CLOCK_FLOOR);
   for (const r of out) r.quiet = !best || (r.clockA >= floor && r.clockB >= floor);
+  // a pair whose two sides ran at clocks within MATCH of each other: what the table falls back on when the machine's
+  // clock wanders too much for a full-clock round (a CPU whose governor follows a light load)
+  for (const r of out) r.matched = !!(r.clockA && r.clockB) && Math.abs(r.clockA - r.clockB) <= MATCH * Math.max(r.clockA, r.clockB);
   return { rounds: out, floor, quiet: out.filter((r) => r.quiet).length };
 }
 function time() {
@@ -151,7 +158,7 @@ function time() {
           if (st !== 0) { console.log(`FAIL time ${g.name} ${s.name} (${gpu}): the timing job ended with ${st}`); bad++; break; }
           const r = rounds(log);
           todo = want - r.quiet;
-          if (todo > 0) console.log(`   ${r.rounds.length - r.quiet} of ${r.rounds.length} round(s) ran under ${r.floor} MHz (${Math.round(CLOCK_FLOOR * 100)}% of the best round's clock)`);
+          if (todo > 0) console.log(`   ${r.rounds.length - r.quiet} of ${r.rounds.length} round(s) ran under ${r.floor} MHz (${Math.round(CLOCK_FLOOR * 100)}% of the rounds' 90th percentile clock)`);
         }
       }
     }
@@ -185,7 +192,8 @@ function table() {
     `Written by \`node suite.mjs table\` from the timing logs of \`node suite.mjs time\`. Release carts, High, 1920 x 1080,`,
     `paired rounds on one GPU held for the pair (C then Lua, Lua then C, ...); ms a frame, the mean over the rounds of each`,
     `round's median (p50) or 95th percentile (p95). "Lua adds" is the hooks' time in Lua less the hooks' time in C: both`,
-    `count the engine calls made from the hooks. A round whose CPU clock fell under ${Math.round(CLOCK_FLOOR * 100)}% of the best round's is left out.`, ''];
+    `count the engine calls made from the hooks. A round whose CPU clock fell under ${Math.round(CLOCK_FLOOR * 100)}% of the 90th percentile of every side's clock is left out;`,
+    `where fewer than 3 rounds are left, the table takes instead the rounds whose two sides ran within ${Math.round(MATCH * 100)}% of each other's clock (it says so).`, ''];
   let any = false;
   for (const g of games()) {
     for (const s of g.timing || []) {
@@ -193,13 +201,14 @@ function table() {
       for (const gpu of ['gl', 'webgpu']) {
         const f = logFile(pid, g, s, gpu);
         if (!existsSync(f)) continue;
-        const r = rounds(f), rs = r.rounds.filter((x) => x.quiet);
-        if (rs.length < 2) { lines.push(`| ${gpu} | ${rs.length} of ${r.rounds.length} rounds at a full clock: not enough |`); continue; }
+        const r = rounds(f), full = r.rounds.filter((x) => x.quiet), byMatch = full.length < 3;
+        const rs = byMatch ? r.rounds.filter((x) => x.matched) : full;
+        if (rs.length < 2) { lines.push(`| ${gpu} | ${full.length} of ${r.rounds.length} rounds at a full clock, ${rs.length} with matched clocks: not enough |`); continue; }
         const P = Object.fromEntries(['frame', 'frame95', 'cpu', 'gpu', 'hooks', 'hooks95', 'fixed', 'fixed95', 'gcmax', 'gcframe'].map((m) => [m, paired(rs, m)]));
         const clocks = rs.flatMap((x) => [x.clockA, x.clockB]).filter(Boolean);
         const alloc = rs.map((x) => x.b.fields?.['lua.alloc_frames']).filter((v) => v != null), frames = rs.map((x) => x.b.fields?.['lua.frames'] ?? null);
         const seen = rs[0].a.seen || '';
-        lines.push({ gpu, seen, rs: rs.length, all: r.rounds.length, clocks: clocks.length ? `${Math.min(...clocks)} to ${Math.max(...clocks)}` : 'not read', P, alloc: alloc.length ? Math.max(...alloc) : null, frames });
+        lines.push({ gpu, seen, byMatch, rs: rs.length, all: r.rounds.length, clocks: clocks.length ? `${Math.min(...clocks)} to ${Math.max(...clocks)}` : 'not read', P, alloc: alloc.length ? Math.max(...alloc) : null, frames });
       }
       if (!lines.length) continue;
       any = true;
@@ -208,7 +217,7 @@ function table() {
         '| | ' + lines.map((l) => (typeof l === 'string' ? l : l.gpu === 'gl' ? 'GL' : 'WebGPU')).join(' | ') + ' |', '|---|' + lines.map(() => '---|').join(''));
       const row = (label, fn) => out.push(`| ${label} | ` + lines.map((l) => (typeof l === 'string' ? '' : fn(l))).join(' | ') + ' |');
       const pair = (m) => (l) => `${n3(l.P[m].a)} / ${n3(l.P[m].b)}`;
-      row('rounds at a full clock (of those run)', (l) => `${l.rs} (${l.all})`);
+      row('rounds at a full clock (of those run)', (l) => (l.byMatch ? `${l.rs} (${l.all}), **too few at a full clock: the rounds whose C and Lua sides ran within ${Math.round(MATCH * 100)}% of each other's clock**` : `${l.rs} (${l.all})`));
       row('CPU clock over those rounds, MHz', (l) => l.clocks);
       row('frame p50, C / Lua', pair('frame'));
       row('**Lua minus C, frame p50**', (l) => `**${sg(l.P.frame.diff)} ms (${sg(l.P.frame.pct, 1)}%)**, 95% ${sg(l.P.frame.lo)} to ${sg(l.P.frame.hi)}: ${l.P.frame.verdict}`);
