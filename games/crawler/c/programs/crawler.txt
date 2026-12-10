@@ -24,3 +24,15 @@ basic+trans
 basic+vcol+trans+instbig+ds+icol
 standard+vcol+fog2+l2001+xcluster_plain
 standard+vcol+instbig+fog2+icol+l2001+xcluster_plain_rim
+# closure (tools/programs.mjs): 11 state(s), the surveyed materials in the environments surveyed for their class
+lambert+vcol+instbig+fog2+icol+l2001+xclusterns
+standard+map+vcol+rep+fog2+l2001+xclusterns
+standard+map+vcol+rep+fog2+l2001+xclusterns_plain
+standard+vcol+fog2+l2001+xclusterns
+standard+vcol+fog2+l2001+xclusterns_plain
+standard+vcol+fog2+l2001+xclusterns_plain_rim
+standard+vcol+fog2+l2001+xclusterns_rim
+standard+vcol+instbig+fog2+icol+l2001+xclusterns
+standard+vcol+instbig+fog2+icol+l2001+xclusterns_plain
+standard+vcol+instbig+fog2+icol+l2001+xclusterns_plain_rim
+standard+vcol+instbig+fog2+icol+l2001+xclusterns_rim

@@ -1,10 +1,10 @@
 # What this repository builds against, fetched into deps/ on first use (sha256 checked).
 # The Lua player: one cartwheel-engine-lua release (its tools archive, and the player cart as released and as a
 # dev build). Every Lua game here is packed onto it with no compile; results/ names the release each table is for.
-cel:tools https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.117.8-4/cartwheel-lua-tools-0.117.8-4.zip v0.117.8-4 dcca6160bcaed045a665acfd7d79dccecd5f63fb632d1752d30ad9804244e329
-cel:player-release https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.117.8-4/cartwheel-lua-player-0.117.8-4.wasc v0.117.8-4 140855bee9dbe2c447bc4a053de1bacee14438b38df8428a31df9d82b7504f7c
-cel:player-dev https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.117.8-4/cartwheel-lua-player-0.117.8-4-dev.wasc v0.117.8-4 189359596943e8ec1a7fd41e8dd091d545d4f6b04a7d56b67fa9df20334f9a7a
+cel:tools https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.126.3-1/cartwheel-lua-tools-0.126.3-1.zip v0.126.3-1 9f03012a9c93c48e48c424550d9027a8fb9f235c75232ea36d18cd41c67bcee6
+cel:player-release https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.126.3-1/cartwheel-lua-player-0.126.3-1.wasc v0.126.3-1 9394156609631abf9d5fe86b6b4e95716976c69ec60152811c6700918675620c
+cel:player-dev https://github.com/monteslu/cartwheel-engine-lua/releases/download/v0.126.3-1/cartwheel-lua-player-0.126.3-1-dev.wasc v0.126.3-1 7fc6173e812e21df8ab184ed9fec4d845f3bc1d066db5397fb1e428e669658be
 # The engine release that player is built on, as its C SDK: the C side of every pair is compiled against it
 # (cart-wgpu), and its asset packer and check tools run on this machine (linux-x64).
-cartwheel-sdk:linux-x64 https://github.com/monteslu/cartwheel-engine/releases/download/v0.117.8/cartwheel-sdk-0.117.8-linux-x64.tar.gz v0.117.8 123b0ff237b2dbaff6102171b0ced0c93eb5a3a4dcc1ab2f00b31e6f4ec3732a
-cartwheel-sdk:cart-wgpu https://github.com/monteslu/cartwheel-engine/releases/download/v0.117.8/cartwheel-sdk-0.117.8-cart-wgpu.tar.gz v0.117.8 0b8b14c1ae024dca6f1bff3831872ab78964d260d7f53cbc391e18c2efa7d611
+cartwheel-sdk:linux-x64 https://github.com/monteslu/cartwheel-engine/releases/download/v0.126.3/cartwheel-sdk-0.126.3-linux-x64.tar.gz v0.126.3 b94599d99bb6e6639f30f011b4b32f3dcb1ae5f1be1df0bde149694b2b15e7a4
+cartwheel-sdk:cart-wgpu https://github.com/monteslu/cartwheel-engine/releases/download/v0.126.3/cartwheel-sdk-0.126.3-cart-wgpu.tar.gz v0.126.3 9afde63335ed6076fb0c946d6812bc9d95ed8488535056a6f3969fb7e2916bba
